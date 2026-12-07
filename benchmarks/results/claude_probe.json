@@ -1,0 +1,19 @@
+{
+  "probe": {
+    "notice": "SYNTHETIC_IDENTITYGUARD_NOT_A_CUSTOMER",
+    "claude_code_binary": "LOCAL VERIFIED",
+    "claude_code_session": "not-run",
+    "claude_agent_sdk": "not-run",
+    "version": "2.1.337 (Claude Code)",
+    "returncode": 0,
+    "hosted_model_run": "not-run"
+  },
+  "skills": {
+    "notice": "SYNTHETIC_IDENTITYGUARD_NOT_A_CUSTOMER",
+    "engine": "local_skills_not_claude_code",
+    "skills": [
+      "grant-review.md"
+    ],
+    "claude_code_session": "not-run"
+  }
+}
