@@ -1,4 +1,4 @@
-"""Local PreToolUse hooks. Not Claude Code hook runtime."""
+"""Local PreToolUse hooks."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Skill catalog. Files are local markdown, not Claude Code marketplace skills."""
+"""Skill catalog stored in local Markdown files."""
 
 from __future__ import annotations
 

@@ -1,10 +1,10 @@
 # IdentityGuard AI — Reference implementation
 
-In-process lab for Claude agent permissions, an authenticated MCP server, scoped sub-agents, reproducible evaluations, and a 60-minute workshop.
+In-process lab for agent permissions, an authenticated MCP server, scoped sub-agents, reproducible evaluations, and a 60-minute workshop.
 
-The published [identityguard-agent-platform](https://github.com/JatinF/identityguard-agent-platform) repository investigates a synthetic login with LangGraph. This repository is the Claude enablement lab.
+The published [identityguard-agent-platform](https://github.com/JatinF/identityguard-agent-platform) repository investigates a synthetic login with LangGraph. This repository is the agent permission lab.
 
-Deployment decision: **NO-GO**. The assistant turns are fixtures. The Anthropic SDK parses them. No hosted model was called, and Claude Code was not launched.
+Deployment decision: **NO-GO**. The assistant turns are fixtures. The Anthropic SDK parses them. The lab runs locally with fixture responses.
 
 Morgan Hale (`SYN-USER-MORGAN`, `morgan.hale@example.invalid`, tenant-a) proposes grant `SYN-GRANT-001`: `directory.read` for `SYN-APP-BILLING`. Quinn Ade (`SYN-USER-QUINN`) is a different approver. A rejected, expired, or unverified write stops the review. `completion_claimed` stays false unless the local store records the grant. `live_directory` stays false.
 
@@ -22,27 +22,7 @@ The `claude-agent-sdk` package is not installed. Permission decisions follow the
 
 ## Architecture
 
-```mermaid
----
-config:
-  look: handDrawn
-  theme: neutral
----
-flowchart TB
-  engineerNode[Engineer session]
-  subgraph localBand[LOCAL measured]
-    hookNode[PreToolUse hook]
-    skillNode[Local skills]
-    childNode[Scoped sub-agent]
-    mcpNode[MCP tools]
-  end
-  subgraph hostedBand[Claude Code not-run]
-    sdkNode[Agent SDK process]
-    sessionNode[Claude Code session]
-  end
-  engineerNode --> hookNode --> skillNode --> childNode --> mcpNode
-  hostedBand -.->|not-run| hookNode
-```
+![One grant review: engineer session, agent loop, PreToolUse hook and permission order, a scoped sub-agent, the authenticated MCP tools, and the separate-approver gate.](docs/diagrams/sketch-architecture.svg)
 
 More detail is in [docs/architecture.md](docs/architecture.md).
 

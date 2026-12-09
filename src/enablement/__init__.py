@@ -1,7 +1,7 @@
-"""In-process Claude enablement lab.
+"""In-process agent permission lab.
 
 The assistant turns are fixtures parsed by the Anthropic SDK. This package does
-not call the Claude Agent SDK process, Claude Code, or a hosted model.
+not start an external agent process or call a hosted model.
 """
 
 __version__ = "0.1.0"

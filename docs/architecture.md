@@ -2,15 +2,7 @@
 
 This is a reference implementation. The processes below run in one Python process. Deployment decision: **NO-GO**.
 
-```mermaid
-flowchart LR
-  engineer[Engineer session]
-  perms[Permission check]
-  mcpnode[MCP tools]
-  approval[Approval gate]
-  auditlog[Audit log]
-  engineer --> perms --> mcpnode --> approval --> auditlog
-```
+![One grant review: engineer session, agent loop, PreToolUse hook and permission order, a scoped sub-agent, the authenticated MCP tools, and the separate-approver gate.](diagrams/sketch-architecture.svg)
 
 | Piece | What it does here | What it does not do |
 | --- | --- | --- |
@@ -22,7 +14,7 @@ flowchart LR
 | Workshop | Five timed exercises executed by pytest | Launch Claude Code |
 | Evaluations | Task, tool-selection, safety, and regression results | Treat a fixture sentence as completion |
 
-The published `identityguard-agent-platform` repository investigates a synthetic login with LangGraph. This repository is the Claude enablement lab.
+The published `identityguard-agent-platform` repository investigates a synthetic login with LangGraph. This repository is the agent permission lab.
 
 Synthetic people in this lab are Morgan Hale (`SYN-USER-MORGAN`, `morgan.hale@example.invalid`, tenant-a) and the approver Quinn Ade (`SYN-USER-QUINN`). The proposed change is `SYN-GRANT-001`, scope `directory.read`, principal `SYN-APP-BILLING`.
 

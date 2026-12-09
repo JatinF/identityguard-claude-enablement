@@ -1,4 +1,4 @@
-"""CI executes the workshop exercises. Claude Code itself is not launched."""
+"""CI executes the local workshop exercises."""
 
 import importlib.util
 

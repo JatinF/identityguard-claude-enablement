@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "identityguard-claude-enablement"
 version = "0.1.0"
-description = "In-process reference lab for Claude agent permissions, authenticated MCP tools, scoped sub-agents, and a 60-minute workshop."
+description = "In-process reference lab for agent permissions, authenticated MCP tools, scoped sub-agents, and a 60-minute workshop."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

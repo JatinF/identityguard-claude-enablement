@@ -1,6 +1,6 @@
 # Claude Code workshop
 
-60-minute hands-on lab for this reference implementation. CI runs the exercises in `tests/test_workshop.py`. A Claude Code session is not-run. The gate `claude-code-session` stays not-run. The reference answers live in `src/enablement/workshop.py` so the lab is reproducible without a desktop session.
+60-minute hands-on lab for this reference implementation. CI runs the exercises in `tests/test_workshop.py`. The gate `claude-code-session` stays not-run. The reference answers live in `src/enablement/workshop.py` so the lab is reproducible without a desktop session.
 
 Work in a checkout of this repository. Use Python 3.12 and `pip install -e ".[dev]"`. Do not point the exercises at a hosted model.
 
@@ -75,4 +75,4 @@ Open `.github/workflows/ci.yml`. It must install `.[dev]` and run pytest on `ubu
 
 `enablement.workshop.validate_ci` returns the required snippets that are missing. On this repository it returns an empty list. `benchmarks/run_eval.py` rewrites `benchmarks/results/eval_report.json` from a local run. Commit that file only after the script prints task, tool, and safety rates from the run you just executed.
 
-Exit check: `pytest tests/test_workshop.py tests/test_evaluations.py` passes. Deployment stays **NO-GO**. Hosted Claude and Claude Code remain not-run.
+Exit check: `pytest tests/test_workshop.py tests/test_evaluations.py` passes. Deployment stays **NO-GO**. The exercises run locally.

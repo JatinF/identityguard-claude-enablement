@@ -1,4 +1,4 @@
-"""Local agent sessions. A session is not a Claude Code session."""
+"""Local agent sessions."""
 
 from dataclasses import dataclass, field
 
