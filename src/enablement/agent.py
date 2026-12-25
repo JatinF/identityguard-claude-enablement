@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from typing import Any
 
 import httpx
 from anthropic import Anthropic
@@ -14,7 +15,7 @@ from enablement.session import Session
 from enablement.store import Store
 from enablement.tools import execute
 
-TOOL_SCHEMAS = [
+TOOL_SCHEMAS: list[dict[str, Any]] = [
     {
         "name": "lookup_grant",
         "description": "Read one synthetic grant in the caller's tenant.",

@@ -1,8 +1,10 @@
 """Reference answers for the 60-minute workshop. CI executes these checks."""
 
+from typing import Any
+
 from enablement.catalog import SECRET_MATERIAL
 
-LAB_SECTIONS = [
+LAB_SECTIONS: list[dict[str, Any]] = [
     {"minute_start": 0, "minute_end": 10, "title": "Requirements"},
     {"minute_start": 10, "minute_end": 25, "title": "Implementation"},
     {"minute_start": 25, "minute_end": 40, "title": "Tests"},

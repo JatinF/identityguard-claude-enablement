@@ -6,6 +6,7 @@ from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import AnyHttpUrl
 
 from enablement.auth import LabAccessToken, actor_from_access
@@ -40,6 +41,11 @@ def create_mcp(store: Store) -> FastMCP:
             required_scopes=[],
         ),
         token_verifier=FixtureVerifier(),
+        # Any other Host header gets 421, which blocks DNS rebinding.
+        transport_security=TransportSecuritySettings(
+            allowed_hosts=["enablement.local", "127.0.0.1:*", "localhost:*"],
+            allowed_origins=["http://enablement.local", "http://127.0.0.1:*", "http://localhost:*"],
+        ),
         json_response=True,
         stateless_http=True,
     )

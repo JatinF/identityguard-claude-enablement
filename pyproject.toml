@@ -12,10 +12,9 @@ license = { text = "MIT" }
 authors = [{ name = "Jatinder Singh" }]
 dependencies = [
   "anthropic==0.75.0",
-  "fastapi==0.128.1",
+  "fastapi==0.163.0",
   "httpx==0.27.2",
-  "mcp==1.20.0",
-  # mcp 1.20 imports pydantic._internal._typing_extra.eval_type_backport, removed in pydantic 2.14.
+  "mcp==1.30.0",
   "pydantic==2.13.4",
 ]
 
@@ -28,3 +27,18 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI declares dependencies as call defaults
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/*" = ["E402"]  # these scripts add src to sys.path first
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+ignore_missing_imports = true
